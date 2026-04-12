@@ -1,0 +1,143 @@
+/**
+ * WP Code Block — Gutenberg editör stilleri
+ */
+
+/* Editör içi blok stili */
+.mce-editor-code-block,
+.mce-editor-console-block {
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1rem 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Blok başlık çubuğu */
+.mce-editor-block-header {
+    background: #f0f2f5;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e1e4e8;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mce-editor-block-header .mce-block-icon {
+    font-size: 14px;
+    color: #0969da;
+}
+
+.mce-editor-block-header .mce-block-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #24292f;
+}
+
+.mce-editor-block-header .mce-block-lang-badge {
+    font-size: 0.7rem;
+    background: #ddf4ff;
+    color: #0969da;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Kod editör alanı */
+.mce-editor-textarea {
+    width: 100%;
+    min-height: 120px;
+    border: none;
+    padding: 1rem;
+    font-family: 'Fira Code', 'JetBrains Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    resize: vertical;
+    background: #fafbfc;
+    color: #24292f;
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+}
+
+.mce-editor-textarea:focus {
+    outline: none;
+    background: #ffffff;
+}
+
+.mce-editor-textarea::placeholder {
+    color: #8b949e;
+}
+
+/* Konsol editör alanı */
+.mce-editor-console-textarea {
+    width: 100%;
+    min-height: 80px;
+    border: none;
+    padding: 1rem;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    resize: vertical;
+    background: #f6f8fa;
+    color: #116329;
+}
+
+.mce-editor-console-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    color: #24292f;
+}
+
+.mce-editor-console-textarea::placeholder {
+    color: #8b949e;
+}
+
+/* Blok seçildiğinde */
+.is-selected .mce-editor-code-block {
+    border-color: #0969da;
+    box-shadow: 0 0 0 1px #0969da;
+}
+
+.is-selected .mce-editor-console-block {
+    border-color: #116329;
+    box-shadow: 0 0 0 1px #116329;
+}
+
+/* Blok araç çubuğu bilgi */
+.mce-editor-block-info {
+    padding: 6px 12px;
+    background: #f6f8fa;
+    border-top: 1px solid #e1e4e8;
+    font-size: 0.72rem;
+    color: #57606a;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Önizleme modu */
+.mce-editor-preview {
+    padding: 0;
+}
+
+.mce-editor-preview .mce-code-window,
+.mce-editor-preview .mce-console-window {
+    margin: 0;
+    border: none;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Inspector panel kontrolleri */
+.mce-inspector-control {
+    margin-bottom: 12px;
+}
+
+.mce-inspector-control label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}

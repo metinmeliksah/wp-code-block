@@ -1,0 +1,1147 @@
+/**
+ * WP Code Block — ön yüz stilleri (açık / koyu mod)
+ */
+
+/* ============================================
+   ORTAK STILLER (Kod Bloğu + Konsol)
+   ============================================ */
+
+.mce-code-window,
+.mce-console-window {
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0.55rem 0;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-sizing: border-box;
+    isolation: isolate;
+}
+
+/* Toolbar */
+.mce-toolbar {
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 34px;
+}
+
+.mce-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.mce-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* macOS Dots */
+.mce-dots {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.mce-dot-red,
+.mce-dot-yellow,
+.mce-dot-green {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.mce-dot-red    { background: #ff5f56; }
+.mce-dot-yellow { background: #ffbd2e; }
+.mce-dot-green  { background: #27ca3f; }
+
+/* Dosya adı */
+.mce-filename {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Dil etiketi */
+.mce-lang-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* Konsol etiketi */
+.mce-console-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* Kopyala: toolbar ile aynı font, dil etiketiyle aynı punto — çok küçük/soluk metin bozulmasın */
+.mce-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+    text-transform: none;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.15;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mce-copy-btn svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+}
+
+.mce-copy-btn svg rect,
+.mce-copy-btn svg path,
+.mce-copy-btn svg polyline,
+.mce-copy-btn svg line {
+    stroke-width: 1.35;
+}
+
+.mce-copy-btn:hover {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.mce-copy-btn:focus-visible {
+    outline: 2px solid rgba(9, 105, 218, 0.45);
+    outline-offset: 2px;
+}
+
+.mce-copy-btn.copied {
+    background: #2da44e !important;
+    border-color: #2da44e !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.mce-copy-text {
+    pointer-events: none;
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: 0;
+}
+
+/* Pre ve Code */
+.mce-code-window pre,
+.mce-code-window pre[class*="language-"],
+.mce-console-window pre,
+.mce-console-window pre[class*="language-"] {
+    margin: 0 !important;
+    padding: 0.5rem 0.85rem !important;
+    font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    white-space: pre;
+    word-wrap: normal;
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+    text-shadow: none;
+}
+
+.mce-code-window code,
+.mce-console-window code {
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    white-space: inherit !important;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.mce-code-window code[class*="language-"] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.mce-code-window pre,
+.mce-console-window pre {
+    display: block;
+}
+
+/* Satır Numaraları - Prism Line Numbers Override */
+.mce-code-window pre.line-numbers,
+.mce-code-window pre[class*="language-"].line-numbers,
+.mce-code-window pre:has(> code.line-numbers) {
+    position: relative;
+    padding-left: 3.8em !important;
+    counter-reset: linenumber;
+}
+
+.mce-code-window pre.line-numbers > code {
+    position: relative;
+    display: block;
+    white-space: pre !important;
+    word-wrap: normal;
+    line-height: 1.55 !important;
+}
+
+.mce-code-window .line-numbers-rows {
+    border-right: none;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: -3.8em !important;
+    width: 3em !important;
+    height: auto !important;
+    padding: 0 !important;
+    font-size: 100% !important;
+    letter-spacing: -1px;
+    pointer-events: none;
+}
+
+.mce-code-window .line-numbers-rows > span {
+    display: block !important;
+    min-height: calc(0.85rem * 1.55);
+    box-sizing: border-box;
+}
+
+.mce-code-window .line-numbers-rows > span::before {
+    line-height: 1.55 !important;
+}
+
+/* Tema içerik stillerinden (.post-content pre, .entry-content code vb.) izolasyon */
+.post-content .mce-code-window,
+.post-content .mce-console-window,
+.entry-content .mce-code-window,
+.entry-content .mce-console-window,
+.wp-block-post-content .mce-code-window,
+.wp-block-post-content .mce-console-window,
+article .mce-code-window,
+article .mce-console-window {
+    line-height: normal;
+    font-size: 16px;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+
+.post-content .mce-code-window pre,
+.post-content .mce-console-window pre,
+.entry-content .mce-code-window pre,
+.entry-content .mce-console-window pre,
+.wp-block-post-content .mce-code-window pre,
+.wp-block-post-content .mce-console-window pre {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    white-space: pre !important;
+    word-wrap: normal !important;
+    word-break: normal !important;
+}
+
+/* Tema .post-content pre arka planı bazen eklentiyle aynı özgüllükte; kod alanını karttan net ayır */
+.post-content .mce-code-window pre,
+.post-content .mce-code-window pre[class*="language-"],
+.entry-content .mce-code-window pre,
+.entry-content .mce-code-window pre[class*="language-"],
+.wp-block-post-content .mce-code-window pre,
+.wp-block-post-content .mce-code-window pre[class*="language-"],
+article .mce-code-window pre,
+article .mce-code-window pre[class*="language-"] {
+    background: var(--mce-code-body, #fafbfc) !important;
+    background-color: var(--mce-code-body, #fafbfc) !important;
+}
+
+.post-content .mce-code-window code,
+.post-content .mce-console-window code,
+.entry-content .mce-code-window code,
+.entry-content .mce-console-window code,
+.wp-block-post-content .mce-code-window code,
+.wp-block-post-content .mce-console-window code {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    text-align: left !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+}
+
+/* Scrollbar */
+.mce-code-window pre::-webkit-scrollbar,
+.mce-console-window pre::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+.mce-code-window pre::-webkit-scrollbar-track,
+.mce-console-window pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mce-code-window pre::-webkit-scrollbar-thumb,
+.mce-console-window pre::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+}
+
+
+/* ============================================
+   AÇIK MOD (LIGHT MODE) - Varsayılan
+   ============================================ */
+
+/* --- Kod Bloğu Light (eski GitHub / VS Code açık kart — mavi-gri palet değil) --- */
+.mce-code-window {
+    --mce-code-chrome: #f0f2f5;
+    --mce-code-body: #fafbfc;
+    --mce-code-border: #e1e4e8;
+    background: var(--mce-code-body) !important;
+    border: 1px solid var(--mce-code-border) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.mce-code-window .mce-toolbar {
+    background: var(--mce-code-chrome) !important;
+    border-bottom: 1px solid var(--mce-code-border) !important;
+}
+
+.mce-code-window .mce-filename {
+    color: #57606a;
+}
+
+.mce-code-window .mce-lang-label {
+    background: #ddf4ff;
+    color: #0969da;
+}
+
+.mce-code-window .mce-copy-btn {
+    background: #e1e4e8 !important;
+    border-color: transparent !important;
+    color: #24292f !important;
+    box-shadow: none !important;
+}
+
+.mce-code-window .mce-copy-btn:hover {
+    background: #d0d7de !important;
+    border-color: transparent !important;
+    color: #1f2328 !important;
+}
+
+.mce-code-window pre,
+.mce-code-window pre[class*="language-"] {
+    background: var(--mce-code-body) !important;
+    background-color: var(--mce-code-body) !important;
+    color: #24292f !important;
+}
+
+/* Light mode scrollbar */
+.mce-code-window pre::-webkit-scrollbar-thumb {
+    background: #d0d7de;
+}
+
+/* Light mode satır numaraları */
+.mce-code-window .line-numbers-rows > span::before {
+    color: #8b949e;
+}
+
+/* --- Prism.js Light Mode Token Renkleri (VS Code Light teması) --- */
+.mce-code-window code[class*="language-"],
+.mce-code-window pre[class*="language-"] {
+    color: #24292f;
+    text-shadow: none;
+}
+
+.mce-code-window .token.comment,
+.mce-code-window .token.prolog,
+.mce-code-window .token.doctype,
+.mce-code-window .token.cdata {
+    color: #6a737d;
+    font-style: italic;
+}
+
+.mce-code-window .token.punctuation {
+    color: #24292f;
+}
+
+.mce-code-window .token.property,
+.mce-code-window .token.tag,
+.mce-code-window .token.boolean,
+.mce-code-window .token.number,
+.mce-code-window .token.constant,
+.mce-code-window .token.symbol,
+.mce-code-window .token.deleted {
+    color: #0550ae;
+}
+
+.mce-code-window .token.selector,
+.mce-code-window .token.attr-name,
+.mce-code-window .token.string,
+.mce-code-window .token.char,
+.mce-code-window .token.builtin,
+.mce-code-window .token.inserted {
+    color: #0a3069;
+}
+
+.mce-code-window .token.operator,
+.mce-code-window .token.entity,
+.mce-code-window .token.url,
+.mce-code-window .language-css .token.string,
+.mce-code-window .style .token.string {
+    color: #24292f;
+}
+
+.mce-code-window .token.atrule,
+.mce-code-window .token.attr-value,
+.mce-code-window .token.keyword {
+    color: #cf222e;
+}
+
+.mce-code-window .token.function,
+.mce-code-window .token.class-name {
+    color: #8250df;
+}
+
+.mce-code-window .token.regex,
+.mce-code-window .token.important,
+.mce-code-window .token.variable {
+    color: #953800;
+}
+
+.mce-code-window .token.important,
+.mce-code-window .token.bold {
+    font-weight: bold;
+}
+
+.mce-code-window .token.italic {
+    font-style: italic;
+}
+
+/* html[data-theme="light"] — açık modda eski kart + gövde renkleri */
+:root[data-theme="light"] .mce-code-window {
+    --mce-code-chrome: #f0f2f5;
+    --mce-code-body: #fafbfc;
+    --mce-code-border: #e1e4e8;
+    background: var(--mce-code-body) !important;
+    border-color: var(--mce-code-border) !important;
+}
+
+:root[data-theme="light"] .mce-code-window .mce-toolbar {
+    background: var(--mce-code-chrome) !important;
+    border-bottom-color: var(--mce-code-border) !important;
+}
+
+:root[data-theme="light"] .mce-code-window pre,
+:root[data-theme="light"] .mce-code-window pre[class*="language-"] {
+    background: var(--mce-code-body) !important;
+    background-color: var(--mce-code-body) !important;
+}
+
+/* --- Konsol Çıktısı Light (eski palet) --- */
+.mce-console-window {
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.mce-console-window .mce-toolbar {
+    background: #eaeef2;
+    border-bottom: 1px solid #d0d7de;
+}
+
+.mce-console-window .mce-console-label {
+    color: #0969da;
+}
+
+.mce-console-window .mce-copy-btn {
+    background: #ffffff !important;
+    border: 1px solid #d0d7de !important;
+    color: #24292f !important;
+}
+
+.mce-console-window .mce-copy-btn:hover {
+    background: #f3f4f6 !important;
+    border-color: #d0d7de !important;
+    color: #1f2328 !important;
+}
+
+.mce-console-window pre,
+.mce-console-window pre[class*="language-"] {
+    background: #f6f8fa !important;
+    color: #116329 !important;
+}
+
+.mce-console-window pre code,
+.mce-console-window pre[class*="language-"] code {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+.mce-console-window pre::-webkit-scrollbar-thumb {
+    background: #d0d7de;
+}
+
+
+/* ============================================
+   KOYU MOD (DARK MODE)
+   ============================================
+   NOT: prefers-color-scheme KULLANILMIYOR - sistem rengi tema seçimini override ediyordu.
+   Kod blokları sadece tema seçicilerine (data-bs-theme, .dark-mode, data-theme) göre renklendirilir.
+   Tema (theme.js) zaten data-bs-theme ile yönetiliyor.
+   ============================================ */
+
+/* --- Yöntem 1: Bootstrap data-bs-theme="dark" --- */
+[data-bs-theme="dark"] .mce-code-window {
+    --mce-code-chrome: #161b22;
+    --mce-code-body: #0d1117;
+    --mce-code-border: #21262d;
+    background: var(--mce-code-body) !important;
+    border-color: var(--mce-code-border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .mce-toolbar {
+    background: var(--mce-code-chrome) !important;
+    border-bottom-color: var(--mce-code-border) !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .mce-filename {
+    color: #8b949e !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .mce-lang-label {
+    background: #1f2937 !important;
+    color: #58a6ff !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .mce-copy-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(201, 209, 217, 0.22) !important;
+    color: #c9d1d9 !important;
+    box-shadow: none !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .mce-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(201, 209, 217, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window pre,
+[data-bs-theme="dark"] .mce-code-window pre[class*="language-"] {
+    background: var(--mce-code-body) !important;
+    background-color: var(--mce-code-body) !important;
+    color: #e6edf3 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .line-numbers-rows > span::before {
+    color: #484f58 !important;
+}
+
+/* Dark Token Renkleri - Bootstrap */
+[data-bs-theme="dark"] .mce-code-window code[class*="language-"],
+[data-bs-theme="dark"] .mce-code-window pre[class*="language-"] {
+    color: #e6edf3 !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.comment,
+[data-bs-theme="dark"] .mce-code-window .token.prolog,
+[data-bs-theme="dark"] .mce-code-window .token.doctype,
+[data-bs-theme="dark"] .mce-code-window .token.cdata {
+    color: #8b949e !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.punctuation {
+    color: #e6edf3 !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.property,
+[data-bs-theme="dark"] .mce-code-window .token.tag,
+[data-bs-theme="dark"] .mce-code-window .token.boolean,
+[data-bs-theme="dark"] .mce-code-window .token.number,
+[data-bs-theme="dark"] .mce-code-window .token.constant,
+[data-bs-theme="dark"] .mce-code-window .token.symbol,
+[data-bs-theme="dark"] .mce-code-window .token.deleted {
+    color: #79c0ff !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.selector,
+[data-bs-theme="dark"] .mce-code-window .token.attr-name,
+[data-bs-theme="dark"] .mce-code-window .token.string,
+[data-bs-theme="dark"] .mce-code-window .token.char,
+[data-bs-theme="dark"] .mce-code-window .token.builtin,
+[data-bs-theme="dark"] .mce-code-window .token.inserted {
+    color: #a5d6ff !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.operator,
+[data-bs-theme="dark"] .mce-code-window .token.entity,
+[data-bs-theme="dark"] .mce-code-window .token.url,
+[data-bs-theme="dark"] .mce-code-window .language-css .token.string,
+[data-bs-theme="dark"] .mce-code-window .style .token.string {
+    color: #d2a8ff !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.atrule,
+[data-bs-theme="dark"] .mce-code-window .token.attr-value,
+[data-bs-theme="dark"] .mce-code-window .token.keyword {
+    color: #ff7b72 !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.function,
+[data-bs-theme="dark"] .mce-code-window .token.class-name {
+    color: #d2a8ff !important;
+}
+
+[data-bs-theme="dark"] .mce-code-window .token.regex,
+[data-bs-theme="dark"] .mce-code-window .token.important,
+[data-bs-theme="dark"] .mce-code-window .token.variable {
+    color: #ffa657 !important;
+}
+
+/* Konsol Dark - Bootstrap */
+[data-bs-theme="dark"] .mce-console-window {
+    background: #0d1117 !important;
+    border-color: #21262d !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .mce-console-window .mce-toolbar {
+    background: #0d1117 !important;
+    border-bottom-color: #21262d !important;
+}
+
+[data-bs-theme="dark"] .mce-console-window .mce-console-label {
+    color: #3fb950 !important;
+}
+
+[data-bs-theme="dark"] .mce-console-window .mce-copy-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #c9d1d9 !important;
+    border: 1px solid rgba(201, 209, 217, 0.22) !important;
+    box-shadow: none !important;
+}
+
+[data-bs-theme="dark"] .mce-console-window .mce-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(201, 209, 217, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .mce-console-window pre {
+    background: #0d1117 !important;
+    color: #3fb950 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* --- Yöntem 3: .dark-mode veya .dark sınıfı --- */
+.dark-mode .mce-code-window,
+.dark .mce-code-window {
+    --mce-code-chrome: #161b22;
+    --mce-code-body: #0d1117;
+    --mce-code-border: #21262d;
+    background: var(--mce-code-body) !important;
+    border-color: var(--mce-code-border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark-mode .mce-code-window .mce-toolbar,
+.dark .mce-code-window .mce-toolbar {
+    background: var(--mce-code-chrome) !important;
+    border-bottom-color: var(--mce-code-border) !important;
+}
+
+.dark-mode .mce-code-window .mce-filename,
+.dark .mce-code-window .mce-filename {
+    color: #8b949e;
+}
+
+.dark-mode .mce-code-window .mce-lang-label,
+.dark .mce-code-window .mce-lang-label {
+    background: #1f2937;
+    color: #58a6ff;
+}
+
+.dark-mode .mce-code-window .mce-copy-btn,
+.dark .mce-code-window .mce-copy-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(201, 209, 217, 0.22) !important;
+    color: #c9d1d9 !important;
+    box-shadow: none !important;
+}
+
+.dark-mode .mce-code-window .mce-copy-btn:hover,
+.dark .mce-code-window .mce-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(201, 209, 217, 0.35) !important;
+}
+
+.dark-mode .mce-code-window pre,
+.dark .mce-code-window pre,
+.dark-mode .mce-code-window pre[class*="language-"],
+.dark .mce-code-window pre[class*="language-"] {
+    background: var(--mce-code-body) !important;
+    background-color: var(--mce-code-body) !important;
+    color: #e6edf3;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.dark-mode .mce-code-window .line-numbers-rows > span::before,
+.dark .mce-code-window .line-numbers-rows > span::before {
+    color: #484f58;
+}
+
+/* Dark Token Renkleri - Class */
+.dark-mode .mce-code-window code[class*="language-"],
+.dark .mce-code-window code[class*="language-"],
+.dark-mode .mce-code-window pre[class*="language-"],
+.dark .mce-code-window pre[class*="language-"] {
+    color: #e6edf3;
+}
+
+.dark-mode .mce-code-window .token.comment,
+.dark .mce-code-window .token.comment,
+.dark-mode .mce-code-window .token.prolog,
+.dark .mce-code-window .token.prolog,
+.dark-mode .mce-code-window .token.doctype,
+.dark .mce-code-window .token.doctype,
+.dark-mode .mce-code-window .token.cdata,
+.dark .mce-code-window .token.cdata {
+    color: #8b949e;
+}
+
+.dark-mode .mce-code-window .token.punctuation,
+.dark .mce-code-window .token.punctuation {
+    color: #e6edf3;
+}
+
+.dark-mode .mce-code-window .token.property,
+.dark .mce-code-window .token.property,
+.dark-mode .mce-code-window .token.tag,
+.dark .mce-code-window .token.tag,
+.dark-mode .mce-code-window .token.boolean,
+.dark .mce-code-window .token.boolean,
+.dark-mode .mce-code-window .token.number,
+.dark .mce-code-window .token.number,
+.dark-mode .mce-code-window .token.constant,
+.dark .mce-code-window .token.constant,
+.dark-mode .mce-code-window .token.symbol,
+.dark .mce-code-window .token.symbol,
+.dark-mode .mce-code-window .token.deleted,
+.dark .mce-code-window .token.deleted {
+    color: #79c0ff;
+}
+
+.dark-mode .mce-code-window .token.selector,
+.dark .mce-code-window .token.selector,
+.dark-mode .mce-code-window .token.attr-name,
+.dark .mce-code-window .token.attr-name,
+.dark-mode .mce-code-window .token.string,
+.dark .mce-code-window .token.string,
+.dark-mode .mce-code-window .token.char,
+.dark .mce-code-window .token.char,
+.dark-mode .mce-code-window .token.builtin,
+.dark .mce-code-window .token.builtin,
+.dark-mode .mce-code-window .token.inserted,
+.dark .mce-code-window .token.inserted {
+    color: #a5d6ff;
+}
+
+.dark-mode .mce-code-window .token.operator,
+.dark .mce-code-window .token.operator,
+.dark-mode .mce-code-window .token.entity,
+.dark .mce-code-window .token.entity,
+.dark-mode .mce-code-window .token.url,
+.dark .mce-code-window .token.url {
+    color: #d2a8ff;
+}
+
+.dark-mode .mce-code-window .token.atrule,
+.dark .mce-code-window .token.atrule,
+.dark-mode .mce-code-window .token.attr-value,
+.dark .mce-code-window .token.attr-value,
+.dark-mode .mce-code-window .token.keyword,
+.dark .mce-code-window .token.keyword {
+    color: #ff7b72;
+}
+
+.dark-mode .mce-code-window .token.function,
+.dark .mce-code-window .token.function,
+.dark-mode .mce-code-window .token.class-name,
+.dark .mce-code-window .token.class-name {
+    color: #d2a8ff;
+}
+
+.dark-mode .mce-code-window .token.regex,
+.dark .mce-code-window .token.regex,
+.dark-mode .mce-code-window .token.important,
+.dark .mce-code-window .token.important,
+.dark-mode .mce-code-window .token.variable,
+.dark .mce-code-window .token.variable {
+    color: #ffa657;
+}
+
+/* Konsol Dark - Class */
+.dark-mode .mce-console-window,
+.dark .mce-console-window {
+    background: #0d1117;
+    border-color: #21262d;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .mce-console-window .mce-toolbar,
+.dark .mce-console-window .mce-toolbar {
+    background: #0d1117;
+    border-bottom-color: #21262d;
+}
+
+.dark-mode .mce-console-window .mce-console-label,
+.dark .mce-console-window .mce-console-label {
+    color: #3fb950;
+}
+
+.dark-mode .mce-console-window .mce-copy-btn,
+.dark .mce-console-window .mce-copy-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #c9d1d9 !important;
+    border: 1px solid rgba(201, 209, 217, 0.22) !important;
+    box-shadow: none !important;
+}
+
+.dark-mode .mce-console-window .mce-copy-btn:hover,
+.dark .mce-console-window .mce-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(201, 209, 217, 0.35) !important;
+}
+
+.dark-mode .mce-console-window pre,
+.dark .mce-console-window pre,
+.dark-mode .mce-console-window pre[class*="language-"],
+.dark .mce-console-window pre[class*="language-"] {
+    background: #0d1117 !important;
+    background-color: #0d1117 !important;
+    color: #3fb950;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* --- Yöntem 4: data-theme="dark" --- */
+:root[data-theme="dark"] .mce-code-window,
+[data-theme="dark"] .mce-code-window {
+    --mce-code-chrome: #161b22;
+    --mce-code-body: #0d1117;
+    --mce-code-border: #21262d;
+    background: var(--mce-code-body) !important;
+    border-color: var(--mce-code-border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+:root[data-theme="dark"] .mce-code-window .mce-toolbar,
+[data-theme="dark"] .mce-code-window .mce-toolbar {
+    background: var(--mce-code-chrome) !important;
+    border-bottom-color: var(--mce-code-border) !important;
+}
+
+[data-theme="dark"] .mce-code-window .mce-filename {
+    color: #8b949e;
+}
+
+[data-theme="dark"] .mce-code-window .mce-lang-label {
+    background: #1f2937;
+    color: #58a6ff;
+}
+
+:root[data-theme="dark"] .mce-code-window .mce-copy-btn,
+[data-theme="dark"] .mce-code-window .mce-copy-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(201, 209, 217, 0.22) !important;
+    color: #c9d1d9 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .mce-code-window .mce-copy-btn:hover,
+[data-theme="dark"] .mce-code-window .mce-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(201, 209, 217, 0.35) !important;
+}
+
+:root[data-theme="dark"] .mce-code-window pre,
+:root[data-theme="dark"] .mce-code-window pre[class*="language-"],
+[data-theme="dark"] .mce-code-window pre,
+[data-theme="dark"] .mce-code-window pre[class*="language-"] {
+    background: var(--mce-code-body) !important;
+    background-color: var(--mce-code-body) !important;
+    color: #e6edf3 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .mce-code-window .line-numbers-rows > span::before {
+    color: #484f58;
+}
+
+[data-theme="dark"] .mce-code-window code[class*="language-"],
+[data-theme="dark"] .mce-code-window pre[class*="language-"] {
+    color: #e6edf3;
+}
+
+[data-theme="dark"] .mce-code-window .token.comment,
+[data-theme="dark"] .mce-code-window .token.prolog,
+[data-theme="dark"] .mce-code-window .token.doctype,
+[data-theme="dark"] .mce-code-window .token.cdata {
+    color: #8b949e;
+}
+
+[data-theme="dark"] .mce-code-window .token.punctuation {
+    color: #e6edf3;
+}
+
+[data-theme="dark"] .mce-code-window .token.property,
+[data-theme="dark"] .mce-code-window .token.tag,
+[data-theme="dark"] .mce-code-window .token.boolean,
+[data-theme="dark"] .mce-code-window .token.number,
+[data-theme="dark"] .mce-code-window .token.constant,
+[data-theme="dark"] .mce-code-window .token.symbol,
+[data-theme="dark"] .mce-code-window .token.deleted {
+    color: #79c0ff;
+}
+
+[data-theme="dark"] .mce-code-window .token.selector,
+[data-theme="dark"] .mce-code-window .token.attr-name,
+[data-theme="dark"] .mce-code-window .token.string,
+[data-theme="dark"] .mce-code-window .token.char,
+[data-theme="dark"] .mce-code-window .token.builtin,
+[data-theme="dark"] .mce-code-window .token.inserted {
+    color: #a5d6ff;
+}
+
+[data-theme="dark"] .mce-code-window .token.operator,
+[data-theme="dark"] .mce-code-window .token.entity,
+[data-theme="dark"] .mce-code-window .token.url {
+    color: #d2a8ff;
+}
+
+[data-theme="dark"] .mce-code-window .token.atrule,
+[data-theme="dark"] .mce-code-window .token.attr-value,
+[data-theme="dark"] .mce-code-window .token.keyword {
+    color: #ff7b72;
+}
+
+[data-theme="dark"] .mce-code-window .token.function,
+[data-theme="dark"] .mce-code-window .token.class-name {
+    color: #d2a8ff;
+}
+
+[data-theme="dark"] .mce-code-window .token.regex,
+[data-theme="dark"] .mce-code-window .token.important,
+[data-theme="dark"] .mce-code-window .token.variable {
+    color: #ffa657;
+}
+
+:root[data-theme="dark"] .mce-console-window,
+[data-theme="dark"] .mce-console-window {
+    background: #0d1117 !important;
+    border-color: #21262d !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+:root[data-theme="dark"] .mce-console-window .mce-toolbar,
+[data-theme="dark"] .mce-console-window .mce-toolbar {
+    background: #0d1117 !important;
+    border-bottom-color: #21262d !important;
+}
+
+[data-theme="dark"] .mce-console-window .mce-console-label {
+    color: #3fb950;
+}
+
+:root[data-theme="dark"] .mce-console-window .mce-copy-btn,
+[data-theme="dark"] .mce-console-window .mce-copy-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #c9d1d9 !important;
+    border: 1px solid rgba(201, 209, 217, 0.22) !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .mce-console-window .mce-copy-btn:hover,
+[data-theme="dark"] .mce-console-window .mce-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(201, 209, 217, 0.35) !important;
+}
+
+:root[data-theme="dark"] .mce-console-window pre,
+:root[data-theme="dark"] .mce-console-window pre[class*="language-"],
+[data-theme="dark"] .mce-console-window pre,
+[data-theme="dark"] .mce-console-window pre[class*="language-"] {
+    background: #0d1117 !important;
+    background-color: #0d1117 !important;
+    color: #3fb950 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+
+/* ============================================
+   MOBİL UYUMLULUK
+   ============================================ */
+
+@media (max-width: 768px) {
+    .mce-code-window,
+    .mce-console-window {
+        margin: 0.6rem 0;
+        border-radius: 6px;
+    }
+
+    .mce-toolbar {
+        padding: 6px 8px;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .mce-code-window pre,
+    .mce-console-window pre {
+        padding: 0.45rem 0.65rem !important;
+        font-size: 0.78rem;
+        line-height: 1.5;
+    }
+
+    .mce-code-window .line-numbers-rows > span {
+        min-height: calc(0.78rem * 1.5);
+    }
+
+    .mce-code-window pre.line-numbers > code {
+        line-height: 1.5 !important;
+    }
+
+    .mce-code-window .line-numbers-rows > span::before {
+        line-height: 1.5 !important;
+    }
+
+    .mce-code-window pre.line-numbers {
+        padding-left: 3.7em !important;
+    }
+
+    .mce-lang-label {
+        font-size: 0.65rem;
+        padding: 1px 6px;
+    }
+
+    .mce-copy-btn {
+        padding: 2px 7px;
+        font-size: 0.68rem;
+        font-weight: 500;
+    }
+
+    .mce-copy-text {
+        display: none;
+    }
+
+    .mce-filename {
+        font-size: 0.68rem;
+        max-width: 120px;
+    }
+
+    .mce-dots {
+        gap: 4px;
+    }
+
+    .mce-dot-red,
+    .mce-dot-yellow,
+    .mce-dot-green {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mce-code-window pre,
+    .mce-console-window pre {
+        padding: 0.42rem 0.55rem !important;
+        font-size: 0.72rem;
+    }
+
+    .mce-code-window .line-numbers-rows > span {
+        min-height: calc(0.72rem * 1.5);
+    }
+
+    .mce-code-window pre.line-numbers > code {
+        line-height: 1.5 !important;
+    }
+
+    .mce-code-window .line-numbers-rows > span::before {
+        line-height: 1.5 !important;
+    }
+
+    .mce-code-window pre.line-numbers {
+        padding-left: 3.5em !important;
+    }
+
+    .mce-filename {
+        display: none;
+    }
+}
+
+
+/* ============================================
+   YAZDIRMA (PRINT)
+   ============================================ */
+
+@media print {
+    .mce-code-window,
+    .mce-console-window {
+        box-shadow: none;
+        border: 1px solid #999;
+        break-inside: avoid;
+    }
+
+    .mce-copy-btn {
+        display: none !important;
+    }
+
+    .mce-code-window pre,
+    .mce-console-window pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+}
